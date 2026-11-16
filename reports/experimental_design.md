@@ -1,0 +1,1 @@
+# Experimental design\n\nStatus: pending data audit.\n\nJustify chronological training, validation, and test periods from actual panel coverage and information availability. Keep all areas from each agricultural year in one partition.\n

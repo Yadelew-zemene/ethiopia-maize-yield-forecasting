@@ -1,0 +1,2 @@
+# Install the project and development dependencies with:
+# pip install -e ".[dev]"

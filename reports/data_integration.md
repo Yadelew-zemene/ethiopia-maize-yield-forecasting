@@ -1,0 +1,1 @@
+# Data integration report\n\nStatus: pending actual extraction.\n\nDocument one real yield observation, its source and unit, the matched preceding climate period, NASA POWER request parameters, aggregation, geographic matching, and the resulting integrated row.\n

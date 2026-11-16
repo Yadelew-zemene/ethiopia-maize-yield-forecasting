@@ -79,18 +79,9 @@ presentation/     Presentation materials
 - Record software versions, random seeds, model settings, and validation windows for experiments.
 - Do not commit credentials, personal data, or large third-party datasets without checking permission and repository policy.
 
-## 7. Team
 
-| Member | Student ID | Section |
-|---|---|---|
-| Samuel Asmare | UGR/0705/16 | 2 |
-| Yadelew Zemene | UGR/5025/16 | 2 |
-| Melkamu Tsegaye | UGR/5993/16 | 2 |
-| Natnael Tigistu | UGR/2732/16 | 2 |
 
-**Advisor:** Dr. Wondimagegn Desta
-
-## 8. Getting started
+## 7. Getting started
 
 Use Python 3.11 or later. From the repository root:
 
@@ -130,7 +121,7 @@ Launch notebooks:
 jupyter lab
 ```
 
-## 9. Collaboration workflow
+## 8. Collaboration workflow
 
 1. Create a GitHub Issue for each task, with an owner and acceptance criteria.
 2. Work on a focused branch, for example `feature/nasa-power-extraction`.
@@ -143,7 +134,7 @@ Suggested branch names: `docs/...`, `data/...`, `feature/...`, `fix/...`.
 
 Do not commit directly to `main` except for an agreed initial setup or urgent correction. Never commit another person's unfinished work without coordination.
 
-## 10. Current priorities
+## 9. Current priorities
 
 1. Verify actual agricultural data coverage and source metadata.
 2. Extract a small real NASA POWER sample and document the request parameters.

@@ -1,25 +1,52 @@
-# Methodology protocol
+# Methodology Protocol
 
-This document records the operational protocol. Update it only when the team has evidence supporting a decision.
+This document records the research methodology and decisions supported by evidence.
 
-## Forecast origin
-Not yet finalized. Establish the date from the Ethiopian maize crop calendar and archived publication/availability dates. Distinguish the crop-year end, publication date of official yield statistics, and forecast issuance date.
+## 1. Forecast Origin
 
-## Information-availability rule
-For each forecast origin, record the latest date on which each candidate predictor was publicly available. Exclude predictors that were not available by that origin.
+The forecast date is not yet finalized. Determine it using:
+- The Ethiopian maize-growing calendar.
+- Historical publication dates of official yield statistics.
+- Availability dates of climate and other predictors.
 
-## Temporal validation
-Use chronological expanding-window validation. Keep all administrative areas for a given agricultural year in the same partition. Select final periods only after auditing coverage and availability dates.
+Distinguish the crop-season end, yield publication date, and forecast-issuance date.
 
-## Baselines and models
-- Persistence baseline
-- Expanding historical-mean baseline
+## 2. Data Availability
+
+Use only information publicly available on or before each forecast date. Record the availability date of every predictor and exclude information published later.
+
+## 3. Temporal Validation
+
+- Use chronological expanding-window validation.
+- Keep all administrative areas from the same agricultural year in one partition.
+- Select training, validation, and test periods after checking actual data coverage and availability.
+- Do not use random train/test splitting.
+
+## 4. Models and Baselines
+
+**Baselines:**
+- Persistence
+- Expanding historical mean
+
+**Machine-learning models:**
 - Multiple Linear Regression
 - Random Forest Regression
 - XGBoost Regression
 
-## Metrics
-RMSE (primary), MAE, and R² (supplementary). Interpret errors in the target yield unit and report the number of observations behind each result.
+## 5. Evaluation Metrics
 
-## Leakage checks
-Never use target-year weather, target-year harvested area/production, future yield observations, or post-origin revisions as predictors for that forecast.
+- **RMSE:** Primary evaluation metric.
+- **MAE:** Supplementary error metric.
+- **R²:** Supplementary measure of model fit.
+
+Report errors in the target yield unit and include the number of observations evaluated.
+
+## 6. Data Leakage Prevention
+
+Do not use:
+- Target-year weather data unavailable at the forecast date.
+- Target-year harvested area or production.
+- Future maize-yield observations.
+- Data revisions published after the forecast date.
+
+All model inputs must be available at the time the forecast is issued.

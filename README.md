@@ -7,140 +7,128 @@
 **Advisor:** Dr. Wondimagegn Desta  
 **Status:** Data-feasibility and methodology-verification stage
 
-## 1. Research purpose
+## Research Overview
 
-This repository contains the documentation, data workflows, code, and evidence for a study comparing machine-learning methods for one-year-ahead maize-yield forecasting in Ethiopia.
+This project investigates the use of machine learning for one-year-ahead maize-yield forecasting in Ethiopia.
 
-The proposed models are Multiple Linear Regression, Random Forest Regression, and XGBoost Regression. They will be compared with persistence and expanding historical-mean baselines. The study will use historical agricultural statistics and climate information, subject to verified data availability.
+It proposes comparing three regression algorithms:
 
-The repository is intended to support transparent, reproducible research. It is not evidence that the proposed dataset or forecasting experiment has already been completed.
+- Multiple Linear Regression (MLR)
+- Random Forest Regression (RF)
+- XGBoost Regression
 
-## 2. Research objectives
+The models will be evaluated against persistence and expanding historical-mean baselines using verified agricultural statistics and historical climate data.
 
-1. Audit the availability and quality of historical maize-yield observations.
-2. Extract and process relevant historical climate data from NASA POWER.
-3. Demonstrate a verified agricultural–climate data integration.
-4. Establish a historically defensible forecast-issuance date and predictor-availability rule.
-5. Design chronological validation that prevents future information from entering earlier forecasts.
-6. Compare the proposed models and baselines only if the verified data support a defensible experiment.
+## Research Objectives
 
-## 3. Proposed data sources
+1. Assess the availability and quality of historical Ethiopian maize-yield data.
+2. Obtain and process relevant climate data from NASA POWER.
+3. Integrate compatible agricultural and climate observations.
+4. Define a forecast date and ensure predictors were available at that date.
+5. Develop chronological validation procedures that prevent data leakage.
+6. Compare model performance if the available data support a reliable evaluation.
 
-Potential sources include the Ethiopian Statistical Service (ESS), NASA POWER, and FAOSTAT for supplementary national-level comparison. These are candidate sources: each dataset, variable, unit, geographic level, temporal coverage, and release date must be verified before use.
+## Data Sources
 
-Climate variables under consideration:
+Potential data sources include:
 
-| NASA POWER parameter | Description |
-|---|---|
-| `PRECTOTCORR` | Corrected precipitation |
-| `T2M` | Temperature at 2 metres |
-| `T2M_MAX` | Temperature at 2 metres, daily-maximum statistic |
+| Source                             | Purpose                                     | Status        |
+| ---------------------------------- | ------------------------------------------- | ------------- |
+| Ethiopian Statistics Service (ESS) | Historical maize-yield statistics           | Candidate     |
+| Demiss et al. (2021)               | Subnational agricultural yield observations | Candidate     |
+| Cochrane & Bekele (2018)           | Published Ethiopian crop-yield statistics   | Reference     |
+| TAMASA Ethiopia                    | Field-level maize-yield observations        | Supplementary |
+| NASA POWER                         | Historical climate predictors               | Proposed      |
+| FAOSTAT                            | National agricultural statistics            | Supplementary |
+
+Proposed NASA POWER climate variables:
+
+| Parameter           | Description                                  |
+| ------------------- | -------------------------------------------- |
+| `PRECTOTCORR`       | Corrected precipitation                      |
+| `T2M`               | Temperature at 2 metres                      |
+| `T2M_MAX`           | Maximum temperature at 2 metres              |
 | `ALLSKY_SFC_SW_DWN` | All-sky surface shortwave downward radiation |
 
-The final predictor set and aggregation periods depend on the forecast-origin rule and actual data availability.
+All datasets, variables, units, coverage, and availability dates must be verified before use.
 
-## 4. Forecasting and evaluation protocol
+## Forecasting and Evaluation
 
+The study will follow these principles:
+
+- Use one consistent administrative level.
 - Forecast one agricultural year ahead.
-- Use one consistent administrative level; do not mix regional and zonal aggregates as independent observations.
-- Define a forecast-issuance date only after checking the crop calendar and archived data-release dates.
-- Use only information demonstrably available at each historical forecast origin.
-- Keep all areas from the same agricultural year in the same temporal partition.
-- Prefer chronological expanding-window validation over random train/test splitting.
-- Compare against persistence and expanding historical-mean baselines.
+- Define the forecast issuance date using the crop calendar and historical data-release dates.
+- Use only information available at each forecast origin.
+- Keep observations from the same agricultural year in the same partition.
+- Use chronological expanding-window validation instead of random splitting.
+- Compare MLR, RF, and XGBoost against persistence and expanding historical-mean baselines.
 - Use RMSE as the primary metric, with MAE and R² as supplementary metrics.
-- Report data limitations and avoid unsupported model-ranking claims.
+- Report limitations and avoid unsupported conclusions.
 
-The final training, validation, and test periods will be selected after the data and release-date audit. No dates or sample sizes are assumed in advance.
+The final dataset, forecast origin, and training, validation, and test periods will be determined after the data audit.
 
-## 5. Repository layout
+## Repository Structure
 
 ```text
-docs/             Research overview, decisions, advisor feedback, methodology
-data/             Raw, processed, and small shareable sample data
-notebooks/        Auditable data exploration and integration workflows
-src/              Reusable data, feature, model, and evaluation code
-reports/          Feasibility, forecast-origin, integration, and design reports
-demonstrations/   Small practical demonstrations for the oral discussion
-tests/            Checks for critical data and temporal-validation behavior
-proposal/         Proposal and advisor-feedback documents (if shareable)
-presentation/     Presentation materials
-```
-
-## 6. Reproducibility and data integrity
-
-- Record the original source, access date, release/publication date, units, spatial level, and licence or terms for every dataset.
-- Preserve original files separately from transformed data.
-- Never silently overwrite raw data or silently drop missing observations.
-- Record every cleaning, conversion, aggregation, and geographic-matching decision.
-- Keep source identifiers and traceability fields in processed datasets where possible.
-- Never present synthetic, illustrative, or unverified values as observed data.
-- Do not use target-year weather, target-year harvested area/production, or information published after the forecast origin as predictors.
-- Record software versions, random seeds, model settings, and validation windows for experiments.
-- Do not commit credentials, personal data, or large third-party datasets without checking permission and repository policy.
+.
+├── README.md
+├── data/
+│   ├── raw/
+│   │   ├── agricultural/
+│   │   └── climate/
+│   ├── sample/
+│   └── processed/
+├── docs/
+├── notebooks/
+├── src/
+│   ├── data/
+│   ├── features/
+│   ├── models/
+│   └── evaluation/
+├── tests/
+├── proposal/
+├── pyproject.toml
+├── requirements.txt
+└── LICENSE
 
 
+## Data Integrity and Reproducibility
 
-## 7. Getting started
+- Record each dataset's source, retrieval date, publication date, units, coverage, and licence.
+- Preserve original data separately from processed data.
+- Document cleaning, unit conversion, aggregation, and geographic matching.
+- Do not silently remove or impute missing observations.
+- Never present synthetic or unverified values as observed data.
+- Exclude information unavailable at the forecast origin.
+- Record software versions, random seeds, model configurations, and validation periods.
+- Do not commit credentials or redistribute third-party datasets without checking their reuse conditions.
 
-Use Python 3.11 or later. From the repository root:
+## Getting Started
+
+**Requirements:** Python 3.11 or later.
+
+Create a virtual environment:
 
 ```bash
 python -m venv .venv
-```
 
-Activate the environment:
-
-```bash
+Activate it:
 # Windows PowerShell
 .venv\Scripts\Activate.ps1
 
 # Git Bash
 source .venv/Scripts/activate
 
-# macOS / Linux
+# Linux / macOS
 source .venv/bin/activate
-```
 
-Install the project dependencies:
-
-```bash
+Install dependencies:
 python -m pip install --upgrade pip
 pip install -e ".[dev]"
-```
 
-Run the checks:
-
-```bash
+Run tests:
 pytest
-```
 
-Launch notebooks:
-
-```bash
+Launch Jupyter:
 jupyter lab
-```
-
-## 8. Collaboration workflow
-
-1. Create a GitHub Issue for each task, with an owner and acceptance criteria.
-2. Work on a focused branch, for example `feature/nasa-power-extraction`.
-3. Commit small, meaningful changes.
-4. Open a pull request (PR) to `main`; describe evidence and checks.
-5. Ask another member to review before merging.
-6. Keep `main` in a coherent, reproducible state.
-
-Suggested branch names: `docs/...`, `data/...`, `feature/...`, `fix/...`.
-
-Do not commit directly to `main` except for an agreed initial setup or urgent correction. Never commit another person's unfinished work without coordination.
-
-## 9. Current priorities
-
-1. Verify actual agricultural data coverage and source metadata.
-2. Extract a small real NASA POWER sample and document the request parameters.
-3. Integrate at least one verified yield observation with preceding climate data.
-4. Establish the forecast-origin and predictor-availability rule.
-5. Determine the experimental split from actual coverage.
-6. Prepare clear demonstrations of the models, baselines, metrics, and leakage prevention.
-
-**Research integrity rule:** if a requirement cannot be verified by the deadline, document what was checked, what remains uncertain, and the consequence for the study. Do not manufacture evidence or results.

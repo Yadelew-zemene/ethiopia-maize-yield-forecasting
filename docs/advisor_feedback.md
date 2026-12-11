@@ -4,289 +4,158 @@
 
 - **Research Title:** A Comparative Evaluation of Machine-Learning Algorithms for One-Year-Ahead Maize-Yield Forecasting in Ethiopia
 - **Institution:** Addis Ababa University
-- **College:** College of Natural and Computational Sciences
 - **Department:** Computer Science
 - **Course:** Technical Report Writing in Computer Science
 - **Advisor:** Dr. Wondimagegn Desta
 - **Research Team:** Samuel Asmare, Yadelew Zemene, Melkamu Tsegaye, Natnael Tigistu
 - **Approval Status:** Conditional Approval
-- **Feedback Received:** November 16, 2026
+- **Feedback Date:** November 16, 2026
 
----
+## 1. Advisor's Main Requirements
 
-## 1. Purpose of This Document
+The advisor has conditionally approved the proposal. Before final approval, the team must address five requirements:
 
-This document records the advisor's feedback on our revised research proposal and translates the outstanding requirements into actionable research and implementation tasks.
+| No. | Requirement                                                  | Responsible Member |
+| --- | ------------------------------------------------------------ | ------------------ |
+| 1   | Verify agricultural data availability and quality            | Samuel             |
+| 2   | Establish a realistic forecast-issuance date                 | Melkamu            |
+| 3   | Define and justify training, validation, and testing periods | Melkamu            |
+| 4   | Demonstrate actual agricultural–climate data integration     | Yadelew            |
+| 5   | Implement and explain the proposed algorithms                | Natnael            |
 
-The advisor has granted **conditional approval**. A complete proposal rewrite is not required. Instead, the research team must demonstrate that the proposed methodology is practically implementable, scientifically valid, and reproducible.
+All members must understand the complete research methodology.
 
-Our work must address all five outstanding requirements before final approval.
+## 2. Required Tasks and Deliverables
 
-## 2. Summary of Advisor's Feedback
+### 2.1 Agricultural Data Feasibility — Samuel
 
-| No. | Requirement                      | Expected Evidence                                                             | Responsible Member |
-| --- | -------------------------------- | ----------------------------------------------------------------------------- | ------------------ |
-| 1   | Agricultural dataset feasibility | Verified agricultural data, coverage analysis, and missing-record report      | Samuel             |
-| 2   | Forecast-issuance date           | Evidence-based forecast date and predictor availability rules                 | Melkamu            |
-| 3   | Training and testing periods     | Justified chronological training, validation, and test design                 | Melkamu            |
-| 4   | Agricultural-climate integration | Actual NASA POWER extraction and at least one verified integrated observation | Yadelew            |
-| 5   | Methodology demonstrations       | Python implementations, explanations, and evaluation demonstrations           | Natnael            |
+**Tasks:**
+- Obtain actual maize-yield data from reliable sources.
+- Verify geographical coverage, years, and measurement units.
+- Identify missing records and inconsistent data.
+- Determine the number of usable areas, years, and observations.
 
-> **Important:** These assignments divide implementation responsibilities. Every member must understand and be able to explain the complete research methodology.
-
----
-
-## 3. Detailed Requirements and Expected Deliverables
-
-### 3.1 Requirement 1: Demonstrate Actual Dataset Feasibility
-
-**Proposal References:** Pages 10–12 (Section 8.2) and Pages 27–29 (Appendix B).
-
-#### Advisor's Concern
-
-The proposal identifies possible agricultural data sources but does not demonstrate that a complete administrative-area-by-year maize-yield dataset can actually be collected, cleaned, and integrated.
-
-#### Required Work
-
-1. Identify and obtain actual official maize-yield observations.
-2. Verify the source of each observation.
-3. Record the administrative area, agricultural year, maize yield, and measurement unit.
-4. Examine missing records, inconsistent units, and differences in administrative boundaries.
-5. Determine the actual number of usable administrative areas, years, and observations.
-6. Document the availability and publication dates of the source records.
-
-#### Expected Deliverables
-
+**Deliverables:**
 - Verified agricultural dataset.
-- Agricultural data source documentation.
-- Data cleaning and missing-record analysis.
-- Dataset feasibility report.
+- Data source documentation.
+- Missing-data and feasibility report.
 
-#### Completion Criteria
+### 2.2 Forecast-Issuance Date — Melkamu
 
-We must be able to demonstrate the actual data coverage and explain whether it is sufficient for the proposed research.
+**Tasks:**
+- Examine the Ethiopian maize-growing calendar.
+- Investigate when official maize-yield statistics are published.
+- Select a realistic forecast date.
+- Define which agricultural and climate data are available by that date.
 
-We must not invent or substitute illustrative values for missing observations.
+**Deliverables:**
+- Justified forecast-issuance date.
+- Forecast-origin definition.
+- Predictor availability rules.
 
-**Responsible Member:** Samuel Asmare.
+**Important:** No information published or observed after the forecast date should be used as an input.
 
----
+### 2.3 Training, Validation, and Testing Design — Melkamu
 
-### 3.2 Requirement 2: Finalize the Forecast-Issuance Date
+**Tasks:**
+- Examine the available historical data.
+- Define the initial training period.
+- Establish chronological expanding-window validation.
+- Select the final test period based on actual data availability.
+- Explain how data leakage is prevented.
 
-**Proposal References:** Pages 2, 5–6, 11, and 16.
-
-#### Advisor's Concern
-
-The proposal introduces the forecast origin (`D_t`), but the actual forecasting date has not been established.
-
-The research must distinguish between:
-
-- The end of an agricultural growing season.
-- The publication of official agricultural statistics.
-- The date on which a forecast is issued.
-
-#### Required Work
-
-1. Examine the Ethiopian agricultural calendar relevant to maize production.
-2. Investigate historical publication and release dates of official maize-yield statistics.
-3. Establish a realistic forecast-issuance date.
-4. Identify which historical agricultural and climate information would have been available by that date.
-5. Apply the same forecasting rule consistently across experimental years.
-
-#### Expected Deliverables
-
-- Forecast-issuance date report.
-- Evidence supporting the selected date.
-- Predictor availability documentation.
-- Clear definition of the forecast origin.
-
-#### Completion Criteria
-
-For every forecast year, we must establish that all predictors were genuinely available before the forecast was issued.
-
-The target year's maize yield must not be used as an input.
-
-**Responsible Member:** Melkamu Tsegaye.
-
----
-
-### 3.3 Requirement 3: Justify the Final Training, Validation, and Testing Periods
-
-**Proposal Reference:** Pages 16–17 (Section 8.6).
-
-#### Advisor's Concern
-
-The proposal suggests using the latest two or three agricultural years for final testing, depending on data availability, but does not provide a final evidence-based justification.
-
-#### Required Work
-
-1. Examine the actual agricultural dataset coverage.
-2. Determine how many historical years are available for model development.
-3. Establish the initial training period.
-4. Define expanding-window chronological validation.
-5. Select the final rolling test period based on the available observations.
-6. Explain how the approach prevents future information from entering earlier forecasts.
-7. Discuss the limitations of having a small number of independent test years.
-
-#### Expected Deliverables
-
-- Experimental design report.
-- Chronological training, validation, and testing plan.
-- Explanation of leakage prevention.
+**Deliverables:**
+- Training, validation, and testing plan.
 - Justification of the selected periods.
+- Leakage-prevention explanation.
 
-#### Completion Criteria
+All administrative areas from the same agricultural year must remain in the same data partition.
 
-The final split must be based on actual data availability and forecast-release rules, not simply copied from the advisor's illustrative example.
+### 2.4 Agricultural–Climate Data Integration — Yadelew
 
-All administrative areas from the same agricultural year must remain in the same temporal partition.
+**Tasks:**
+- Select an area with verified maize-yield data.
+- Retrieve actual rainfall and temperature data from NASA POWER.
+- Aggregate climate observations for the relevant period.
+- Match agricultural and climate data by location and time.
+- Combine them into at least one verified observation.
 
-**Responsible Member:** Melkamu Tsegaye.
-
----
-
-### 3.4 Requirement 4: Demonstrate Actual Agricultural–Climate Data Integration
-
-**Proposal References:** Pages 10–14 (Sections 8.2–8.4).
-
-#### Advisor's Concern
-
-The proposal describes NASA POWER parameters, climate aggregation methods, unit conversions, and geographical matching, but does not demonstrate a completed integration.
-
-#### Required Work
-
-1. Select an administrative area with a verified maize-yield observation.
-2. Identify the relevant preceding climate period.
-3. Retrieve actual rainfall and temperature observations from NASA POWER.
-4. Apply the documented climate aggregation procedures.
-5. Verify geographical and temporal matching.
-6. Combine the agricultural and climate observations into one dataset record.
-7. Preserve references to the original agricultural and climate sources.
-
-#### Expected Deliverables
-
-- Python extraction and processing code or notebook.
-- Actual NASA POWER climate observations.
-- Verified agricultural observation.
-- At least one completed integrated agricultural–climate record.
+**Deliverables:**
+- NASA POWER extraction code or notebook.
+- Actual climate observations.
+- At least one integrated agricultural–climate record.
 - Data integration documentation.
 
-#### Completion Criteria
+The integrated record must have traceable sources, units, and matching procedures.
 
-We must demonstrate at least one real integrated observation with traceable source information, units, geographical matching, temporal matching, and climate aggregation methods.
+### 2.5 Algorithm Implementation — Natnael
 
-Illustrative values must not be presented as actual observations.
+**Required demonstrations:**
+- Multiple Linear Regression.
+- Random Forest Regression.
+- XGBoost Regression.
+- Persistence and historical-mean baselines.
+- Chronological validation.
+- Data leakage prevention.
+- MAE, RMSE, and R² evaluation.
 
-**Responsible Member:** Yadelew Zemene.
-
----
-
-### 3.5 Requirement 5: Demonstrate Understanding of the Research Methodology
-
-**Proposal References:** Pages 15–18 (Sections 8.5–8.7).
-
-#### Advisor's Concern
-
-The proposal explains the algorithms and evaluation procedures conceptually, but written descriptions alone do not demonstrate that each member can independently explain and implement them.
-
-#### Required Work
-
-Prepare practical demonstrations covering:
-
-1. Multiple Linear Regression.
-2. Random Forest Regression.
-3. XGBoost Regression.
-4. Persistence and historical-mean baselines.
-5. Chronological validation.
-6. Data leakage and prevention.
-7. Evaluation using MAE, RMSE, and R².
-
-Each member should be prepared to:
-
-- Explain at least one algorithm in detail.
-- Demonstrate a basic Python implementation.
-- Explain the advantages and limitations of the algorithm.
-- Explain why chronological validation is appropriate.
-- Identify an example of data leakage.
-- Interpret evaluation metrics in the context of maize-yield forecasting.
-
-#### Expected Deliverables
-
-- Python demonstrations.
+**Deliverables:**
+- Python implementations.
 - Supporting notebooks or scripts.
-- Technical explanations.
-- Individual presentation readiness.
+- Short explanations of the algorithms and evaluation methods.
 
-#### Completion Criteria
+Every member must be able to explain the main algorithms and research methodology.
 
-Every group member must understand the complete research design and be able to explain the major technical decisions, even when another member implemented a particular component.
+## 3. Research Rules
 
-**Responsible Member:** Natnael Tigistu coordinates the model demonstrations. All members participate.
+The team must follow these principles:
 
----
+1. Use real, verified data; never fabricate observations.
+2. Record the source of every dataset.
+3. Keep raw and processed data separate.
+4. Document data cleaning, aggregation, and unit conversions.
+5. Use only information available at the forecast date.
+6. Prevent future information from entering model training or prediction.
+7. Report missing data and research limitations honestly.
+8. Document code, decisions, and AI-assisted work.
 
-## 4. Research Integrity and Implementation Rules
+If the available data cannot support the proposed methodology, document the limitation and agree on an appropriate adjustment.
 
-Throughout the implementation, the research team must follow these principles:
+## 4. Responsibilities and Schedule
 
-1. **Verified data only:** Do not fabricate agricultural or climate observations.
-2. **Source traceability:** Every observation must have an identifiable source.
-3. **Reproducibility:** Document data processing and provide executable code.
-4. **Temporal validity:** Use only information available at the forecast issuance date.
-5. **Leakage prevention:** Exclude future information from training and prediction.
-6. **Consistent geographical coverage:** Do not mix incompatible administrative levels.
-7. **Honest reporting:** Report missing data and methodological limitations.
-8. **AI transparency:** Document AI-assisted work according to the advisor's requirements and institutional expectations.
+| Member          | Responsibility         | Main Deliverable                          |
+| --------------- | ---------------------- | ----------------------------------------- |
+| Samuel Asmare   | Agricultural data      | Verified dataset and feasibility report   |
+| Yadelew Zemene  | Climate integration    | NASA POWER extraction and integrated data |
+| Melkamu Tsegaye | Forecast design        | Forecast date and experimental design     |
+| Natnael Tigistu | Model implementation   | Algorithm demonstrations                  |
+| All Members     | Research understanding | Preparation for advisor discussion        |
 
-If the available data cannot support the original experimental design, the team must document the limitation and discuss an appropriate adjustment rather than manufacture evidence.
+### Target Schedule
 
----
+| Date                 | Activity                                     |
+| -------------------- | -------------------------------------------- |
+| November 16–20, 2026 | Complete assigned tasks                      |
+| November 20, 2026    | Submit individual deliverables               |
+| November 21, 2026    | Internal review and presentation preparation |
+| November 21, 2026    | Target advisor progress presentation         |
 
-## 5. Team Responsibilities and Deadline
+## 5. Completion Checklist
 
-| Member          | Main Responsibility                          | Expected Deliverable                                 |
-| --------------- | -------------------------------------------- | ---------------------------------------------------- |
-| Samuel Asmare   | Agricultural data feasibility                | Verified agricultural dataset and feasibility report |
-| Yadelew Zemene  | NASA POWER climate integration               | Climate extraction code and integrated dataset       |
-| Melkamu Tsegaye | Forecast design and chronological validation | Forecast-origin and experimental-design reports      |
-| Natnael Tigistu | Algorithm implementation and evaluation      | Model demonstrations and technical explanations      |
-| All Members     | Overall research understanding               | Readiness for technical discussion                   |
-
-### 5.1 Target Schedule
-
-| Date                  | Milestone                                             |
-| --------------------- | ----------------------------------------------------- |
-| November 16–20, 2026  | Complete assigned tasks and document evidence         |
-| Friday, November 20   | Submission deadline for individual deliverables       |
-| Saturday, November 21 | Internal review and progress presentation preparation |
-| Saturday, November 21 | Target date for presenting progress to the advisor    |
-
----
-
-## 6. Definition of Completion
-
-The advisor's outstanding requirements will be considered addressed when the team can demonstrate:
-
-- [ ] Verified agricultural data and documented feasibility.
-- [ ] Actual agricultural data coverage and missing-record analysis.
+- [ ] Verified agricultural dataset and feasibility report.
+- [ ] Documented data coverage and missing records.
 - [ ] Evidence-based forecast-issuance date.
-- [ ] Clearly defined predictor availability rules.
+- [ ] Defined predictor availability rules.
 - [ ] Justified chronological training, validation, and testing periods.
-- [ ] At least one verified agricultural–climate integrated observation.
+- [ ] At least one verified agricultural–climate observation.
 - [ ] Reproducible NASA POWER extraction and integration code.
 - [ ] Practical demonstrations of the proposed algorithms and baselines.
-- [ ] Understanding of chronological validation, leakage prevention, and evaluation metrics.
-- [ ] Documentation of sources, decisions, limitations, and AI-assisted work.
+- [ ] All members understand the research methodology.
 
----
+## 6. Final Objective
 
-## 7. Final Objective
+The goal is to demonstrate that the proposed research can be implemented using real data and a valid experimental methodology.
 
-Our objective is not simply to satisfy the advisor's comments by producing additional documents.
+The GitHub repository will contain the datasets, code, documentation, research decisions, and evidence of completed work.
 
-We must demonstrate that the proposed maize-yield forecasting research can be implemented using real, traceable data and a scientifically valid experimental methodology.
-
-The repository will serve as the central record of our research activities, implementation, decisions, evidence, and progress toward final approval.
-
-> **Research Principle:** Demonstrate with evidence, document every decision, and never claim results that have not been verified.
+**Research Principle:** Use verified evidence, document every decision, and never claim results that have not been demonstrated.

@@ -1,1 +1,0 @@
-# Predictor availability\n\nStatus: pending evidence.\n\nFor each historical forecast origin and predictor, document source, reference period, publication/availability date, and inclusion/exclusion decision.\n

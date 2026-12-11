@@ -1,1 +1,0 @@
-# Data feasibility report\n\nStatus: pending source audit.\n\nReport actual coverage, areas, agricultural years, verified yield records, missing records, units, publication dates, and the resulting feasibility decision. Cite each source.\n

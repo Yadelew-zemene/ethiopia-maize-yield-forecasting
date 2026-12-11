@@ -1,1 +1,0 @@
-# Forecast-origin justification\n\nStatus: pending evidence.\n\nDocument the selected issuance date, maize crop-calendar evidence, historical release-date evidence, and information available at each origin. Distinguish crop-year end, statistics publication, and forecast issuance.\n

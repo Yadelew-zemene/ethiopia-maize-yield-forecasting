@@ -1,11 +1,24 @@
-# Data management
+# Data
 
-- `raw/`: unmodified source files; do not edit in place.
-- `processed/`: documented transformations of raw source data.
-- `sample/`: small, shareable, verified examples suitable for Git.
+This directory contains the datasets used in the maize-yield forecasting research.
 
-For every dataset, record publisher, source URL/citation, access date, release date, spatial and temporal coverage, units, licence/terms, file checksum, and processing history.
+## Directory Structure
 
-Do not commit large files, restricted data, credentials, or personal information. Confirm redistribution permission before committing source datasets. Use the team's agreed approved storage for larger files and record retrieval instructions here.
+- `raw/`: Original agricultural and climate data.
+- `sample/`: Small samples provided for inspection and testing.
+- `processed/`: Cleaned and integrated datasets prepared for analysis.
 
-Missing observations must remain visible and be described; do not silently impute or remove them.
+## Data Sources
+
+- **Agricultural:** Ethiopian Statistical Service (ESS) and other published maize-yield sources.
+- **Climate:** NASA POWER and other relevant environmental datasets.
+
+## Data Guidelines
+
+- Preserve original datasets in `raw/`.
+- Store processed datasets separately.
+- Document data sources, units, coverage, and licences.
+- Never replace missing observations with invented values.
+- Keep large datasets out of Git unless an appropriate storage method is used.
+
+See `../docs/data_sources.md` for source details.

@@ -70,8 +70,8 @@ The final dataset, forecast origin, and training, validation, and test periods w
 
 ## Repository Structure
 
-```text
-.
+```
+
 ├── README.md
 ├── data/
 │   ├── raw/
@@ -132,3 +132,4 @@ pytest
 
 Launch Jupyter:
 jupyter lab
+```
